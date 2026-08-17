@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Redline — AI Resume Markup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <span class="mark">§</span>
+    <div class="masthead-text">
+      <h1>Redline</h1>
+      <p>An editor's markup for your resume — line by line, powered by Claude</p>
+    </div>
+  </div>
+</header>
+
+<main class="workspace">
+
+  <!-- LEFT: INPUT DESK -->
+  <section class="desk" aria-label="Resume input">
+    <div class="desk-block">
+      <label class="field-label" for="resumeText">
+        <span class="field-num">01</span> Manuscript <span class="req">— your resume</span>
+      </label>
+      <div class="upload-row">
+        <input type="file" id="fileInput" accept=".pdf,.txt" hidden />
+        <button type="button" id="uploadBtn" class="btn-ghost">Upload PDF / .txt</button>
+        <span id="fileName" class="file-name"></span>
+      </div>
+      <textarea id="resumeText" placeholder="Paste your resume text here, or upload a file above…"></textarea>
+    </div>
+
+    <div class="desk-block">
+      <label class="field-label" for="jobDescription">
+        <span class="field-num">02</span> Target brief <span class="req optional">— job description (optional)</span>
+      </label>
+      <textarea id="jobDescription" class="short" placeholder="Paste the job description to check keyword alignment…"></textarea>
+    </div>
+
+    <div class="desk-actions">
+      <button id="analyzeBtn" class="btn-primary">
+        <span class="btn-label">Mark it up</span>
+        <span class="btn-icon">→</span>
+      </button>
+      <span id="statusText" class="status-text"></span>
+    </div>
+
+    <p class="privacy-note">Sent directly to your own Netlify function → Anthropic API. Nothing is stored.</p>
+  </section>
+
+  <!-- RIGHT: MARKUP / REPORT -->
+  <section class="report-pane" aria-label="Analysis report">
+
+    <div id="emptyState" class="empty-state">
+      <div class="empty-glyph">✎</div>
+      <p>The margins are waiting.</p>
+      <p class="empty-sub">Paste a resume and click <em>Mark it up</em> to get an editor's pass — score, gaps, and rewritten bullets.</p>
+    </div>
+
+    <div id="loadingState" class="loading-state hidden">
+      <div class="pencil">✎</div>
+      <p id="loadingLine">Reading your manuscript…</p>
+    </div>
+
+    <div id="errorState" class="error-state hidden"></div>
+
+    <article id="report" class="report hidden">
+
+      <div class="score-block">
+        <div class="score-circle" id="scoreCircle">
+          <span id="scoreNumber">–</span>
+        </div>
+        <div class="score-meta">
+          <h2>Overall mark</h2>
+          <p id="summaryText" class="summary-text"></p>
+          <div class="mini-scores" id="miniScores"></div>
+        </div>
+      </div>
+
+      <div class="ats-strip">
+        <span class="ats-label">ATS parse score</span>
+        <div class="ats-bar"><div id="atsFill" class="ats-fill"></div></div>
+        <span id="atsValue" class="ats-value">–</span>
+      </div>
+
+      <div class="columns">
+        <div class="col">
+          <h3><span class="pin pin-good"></span> Strengths</h3>
+          <ul id="strengthsList" class="marks"></ul>
+        </div>
+        <div class="col">
+          <h3><span class="pin pin-bad"></span> Weaknesses</h3>
+          <ul id="weaknessesList" class="marks"></ul>
+        </div>
+      </div>
+
+      <div id="keywordSection" class="keyword-section hidden">
+        <h3>Keyword alignment</h3>
+        <div class="kw-row">
+          <div class="kw-group">
+            <span class="kw-label matched">Matched</span>
+            <div id="matchedKeywords" class="kw-tags"></div>
+          </div>
+          <div class="kw-group">
+            <span class="kw-label gap">Missing</span>
+            <div id="gapKeywords" class="kw-tags"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="formattingSection" class="formatting-section hidden">
+        <h3>Formatting flags</h3>
+        <ul id="formattingList" class="marks marks-flag"></ul>
+      </div>
+
+      <div class="rewrites-section">
+        <h3>Line edits</h3>
+        <div id="rewritesList" class="rewrites-list"></div>
+      </div>
+
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Redline runs your own Netlify Function + Anthropic API key. See README for setup.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
